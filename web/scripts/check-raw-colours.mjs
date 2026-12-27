@@ -16,15 +16,23 @@ const EXTENSIONS = ['.vue', '.ts', '.tsx', '.css', '.html']
 
 const PALETTE =
   'slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose'
+const UTILITY =
+  'bg|text|border|outline|ring|fill|stroke|shadow|from|via|to|decoration|divide|accent|caret|placeholder'
 const KEYWORDS =
   'white|black|red|green|blue|yellow|orange|purple|pink|gray|grey|silver|maroon|navy|teal|olive|lime|aqua|fuchsia'
 
 const RULES = [
-  // An address such as href="#add" only looks like one.
-  ['a hex colour', /(?<!href=["'])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/],
+  // An address only looks like one: href="#add", "/jobs#add", url(#fade).
+  [
+    'a hex colour',
+    /(?<![\w/]|url\(|(?:href|to)=["'])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/,
+  ],
   ['a colour function', /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(/],
   ['a Tailwind palette class', new RegExp(`\\b[a-z]+(?:-[a-z]+)*-(?:${PALETTE})-[0-9]{2,3}\\b`)],
-  ['a Tailwind black or white class', /\b[a-z]+(?:-[a-z]+)*-(?:white|black)\b/],
+  [
+    'a Tailwind black or white class',
+    new RegExp(`\\b(?:${UTILITY})(?:-[a-z]+)?-(?:white|black)\\b`),
+  ],
   ['a colour keyword in a class', new RegExp(`-\\[(?:${KEYWORDS})\\]`)],
   [
     'a colour keyword in a drawing',

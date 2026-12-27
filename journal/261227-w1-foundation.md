@@ -25,8 +25,8 @@ shadcn-vue 2.9.0 was tried from this repository, with a scratch app that lacked 
 ## 3. Choices made on the way
 
 - **Names from shadcn-vue stay,** also for variants that the kit does not use, so that a part an app adds later still fits.
-- **Unavailable is `aria-disabled`,** as in Library. Button therefore stops the press itself: a click, a middle click on a link, and the
-  keys that open a menu.
+- **Unavailable is `aria-disabled`,** as in Library. Button therefore stops the press itself: a click, a middle click on a link,
+  Enter and Space, and Up and Down when a menu hangs from it. Other arrow keys still scroll the page and move through a toolbar.
 - **The main button's colour under the pointer is in one place,** `main.css`, and the colour check reads it from there.
 - **The gallery is a page of its own,** `gallery.html`. The build starts from `index.html`, so the gallery cannot reach production.
 

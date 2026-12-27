@@ -31,6 +31,7 @@ describe('check-raw-colours', () => {
     'class="ring-offset-red-500/50"',
     'class="bg-[white]"',
     'class="text-white"',
+    'class="border-t-black"',
     'class="bg-[#fff]"',
     '<path fill="black" />',
     "{ backgroundColor: 'red' }",
@@ -40,7 +41,12 @@ describe('check-raw-colours', () => {
   it.each([
     'class="bg-panel text-error-ink border-t-line"',
     'class="bg-transparent"',
+    'class="font-black"',
+    'a black-and-white photo, /logo-white.svg',
     '<a href="#add">Add</a>',
+    '<RouterLink to="#add">Add</RouterLink>',
+    '<a href="/jobs#add">Add</a>',
+    'mask: url(#fade)',
     '<path fill="none" stroke="currentColor" />',
   ])('allows %s', (line) => expect(check(line)).toBe(0))
 })

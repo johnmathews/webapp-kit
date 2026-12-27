@@ -23,8 +23,12 @@ const props = withDefaults(defineProps<Props>(), {
   type: 'button',
 })
 
-// What presses a button from the keyboard, and what opens a menu that hangs from it.
-const PRESSES = ['Enter', ' ', 'ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight']
+/** Enter and Space press a button. Up and Down also open a menu that hangs from it. */
+function isPress({ key, currentTarget }: KeyboardEvent): boolean {
+  if (key === 'Enter' || key === ' ') return true
+  const opensMenu = (currentTarget as Element).hasAttribute('aria-haspopup')
+  return opensMenu && (key === 'ArrowDown' || key === 'ArrowUp')
+}
 
 /**
  * A button that is unavailable or busy keeps its place in the Tab order, because the native
@@ -33,7 +37,7 @@ const PRESSES = ['Enter', ' ', 'ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'
  */
 function stopWhenInert(event: MouseEvent | KeyboardEvent): void {
   if (!props.disabled && !props.busy) return
-  if ('key' in event && !PRESSES.includes(event.key)) return
+  if ('key' in event && !isPress(event)) return
   event.preventDefault()
   event.stopImmediatePropagation()
 }

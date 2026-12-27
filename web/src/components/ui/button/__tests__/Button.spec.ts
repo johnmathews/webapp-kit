@@ -85,6 +85,14 @@ describe('Button', () => {
     menu.unmount()
   })
 
+  it('lets the arrow keys scroll the page and move through a toolbar while unavailable', () => {
+    const button = mount(Button, { props: { disabled: true } })
+    const goesOn = (key: string) =>
+      button.element.dispatchEvent(new KeyboardEvent('keydown', { key, cancelable: true }))
+    expect(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].filter(goesOn)).toHaveLength(4)
+    expect(['Enter', ' '].filter(goesOn)).toEqual([])
+  })
+
   it('does not open a link in a new tab while unavailable', () => {
     const link = mount(Button, { props: { as: 'a', disabled: true }, attrs: { href: '/jobs' } })
     const middle = new MouseEvent('auxclick', { button: 1, bubbles: true, cancelable: true })
