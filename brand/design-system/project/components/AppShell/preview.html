@@ -1,0 +1,28 @@
+<!-- @dsCard group="Layout" height=380 subtitle="Beside the page, unfolded and folded" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AppShell</title>
+<style>
+body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 14px/21px var(--font-sans); -webkit-font-smoothing: antialiased; }
+.frames { display: flex; gap: var(--space-6); padding: var(--space-5); flex-wrap: wrap; }
+.side { display: flex; flex-direction: column; box-sizing: border-box; width: 232px; height: 340px; background: var(--panel); border: 1px solid var(--line); }
+.top { display: flex; align-items: center; gap: var(--space-2); height: 68px; padding-left: 13px; }
+.menu { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--ink); cursor: pointer; }
+nav { flex: 1; display: grid; gap: var(--space-6); align-content: start; padding: var(--space-2) 13px; }
+.row { display: flex; align-items: center; gap: var(--space-3); height: 34px; padding: 0 10px; margin-bottom: 2px; border-radius: var(--radius-sm); color: var(--ink); font-weight: 500; text-decoration: none; white-space: nowrap; overflow: hidden; }
+.row svg { flex: none; color: var(--ink-secondary); }
+.row:hover, .menu:hover { background: var(--tile); }
+.row[aria-current] { background: var(--brand-tint); color: var(--brand-on-tint); font-weight: 650; }
+.row[aria-current] svg { color: inherit; }
+.foot { margin: 0 13px; padding: var(--space-3) 0; border-top: 1px solid var(--line); }
+.row:focus-visible, .menu:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.folded { width: 68px; } .folded b { display: none; } .folded .row span { opacity: 0; }
+</style>
+</head>
+<body>
+<div class="frames"><div class="side "><div class="top"><button type="button" class="menu" aria-label="Show icons only"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><b>Home Upkeep</b></div><nav aria-label="Main"><div><a href="#" class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/></svg><span>Overview</span></a><a href="#" class="row" aria-current=page><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg><span>Jobs</span></a></div><div><a href="#" class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17M2 21h20M12 12h.01"/></svg><span>Rooms</span></a></div></nav><div class="foot"><a href="#" class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg><span>Settings</span></a><a href="#" class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Sign out</span></a></div></div><div class="side folded"><div class="top"><button type="button" class="menu" aria-label="Show the words"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><b>Home Upkeep</b></div><nav aria-label="Folded"><div><a href="#" class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/></svg><span>Overview</span></a><a href="#" class="row" aria-current=page><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg><span>Jobs</span></a></div><div><a href="#" class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17M2 21h20M12 12h.01"/></svg><span>Rooms</span></a></div></nav><div class="foot"><a href="#" class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg><span>Settings</span></a><a href="#" class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Sign out</span></a></div></div></div>
+</body>
+</html>

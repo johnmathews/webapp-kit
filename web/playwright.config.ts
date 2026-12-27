@@ -15,8 +15,8 @@ export default defineConfig({
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: { trace: 'retain-on-failure', locale: 'en-GB', timezoneId: 'Europe/Amsterdam' },
   projects: [
-    { name: 'gallery', testMatch: 'gallery.spec.ts', use: chrome(GALLERY) },
-    { name: 'gallery-webkit', testMatch: 'gallery.spec.ts', use: safari(GALLERY) },
+    { name: 'gallery', testMatch: /(gallery|frame)\.spec\.ts/, use: chrome(GALLERY) },
+    { name: 'gallery-webkit', testMatch: /(gallery|frame)\.spec\.ts/, use: safari(GALLERY) },
     { name: 'app', testMatch: 'app.spec.ts', use: chrome(APP) },
   ],
   webServer: [

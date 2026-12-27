@@ -5,8 +5,8 @@
 > A starter kit that a new web app copies once: a look called Quiet, and components that follow it. For whoever starts an app, and
 > whoever builds the kit.
 
-**Status:** being built, and not ready to start an app from. The tokens, the six colours, the checks, Button and IconButton are here.
-28 components, the copy script and the dashboard are still to come. **Last updated:** 2026-12-27.
+**Status:** being built, and not ready to start an app from. The tokens, the six colours, the checks and 6 of the 30 components are
+here: AppShell, PageHeader, Tabs, Button, IconButton and Tooltip. The copy script and the dashboard are still to come. **Last updated:** 2026-12-27.
 
 - **Every part is a presumption.** An app starts with it, may change its own copy, and writes down why.
 - **Vue 3, TypeScript, Vite and Tailwind CSS 4.** Most components start from [shadcn-vue](https://www.shadcn-vue.com), restyled, so

@@ -1,0 +1,19 @@
+<!-- @dsCard group="Messages and surfaces" height=110 subtitle="The name of an icon" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tooltip</title>
+<style>
+body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 14px/21px var(--font-sans); -webkit-font-smoothing: antialiased; }
+body { padding: var(--space-5); background: var(--panel); }
+.one { display: inline-grid; justify-items: center; gap: 6px; }
+.btn { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--control-border); border-radius: var(--radius-sm); background: var(--tile); color: var(--ink); }
+.tip { padding: 6px 10px; border-radius: var(--radius-sm); background: var(--ink); color: var(--on-ink); font: 600 13px/18px var(--font-sans); }
+</style>
+</head>
+<body>
+<span class="one"><button type="button" class="btn" aria-label="Next week"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="tip" role="tooltip">Next week</span></span>
+</body>
+</html>

@@ -1,11 +1,15 @@
 import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
 
-/** Waits for the font and for every animation: a colour measured half-way is wrong. */
+/** Waits for the font and for every animation that ends: a colour measured half-way is wrong. */
 export async function settled(page: Page): Promise<void> {
   await page.evaluate(async () => {
     await document.fonts.ready
-    await Promise.all(document.getAnimations().map((animation) => animation.finished))
+    const ending = document
+      .getAnimations()
+      .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity)
+    // One that is replaced before its end is cancelled, which is as good as finished.
+    await Promise.allSettled(ending.map((animation) => animation.finished))
   })
 }
 

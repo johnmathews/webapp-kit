@@ -4,7 +4,7 @@
 >
 > The notices that have to travel with this folder when an app copies it.
 
-- **shadcn-vue:** the components in `src/components/ui/` start from its source. Its licence is below.
+- **shadcn-vue:** the components in `src/components/ui/` start from its source, and `src/styles/shadcn.css` is a part of its stylesheet. Its licence is below.
 - **Inter** and **IBM Plex Mono,** in `public/fonts/`: the SIL Open Font License 1.1. The texts are in
   `brand/design-system/project/licenses/`.
 

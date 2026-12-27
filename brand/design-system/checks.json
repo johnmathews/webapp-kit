@@ -1,7 +1,11 @@
 {
   "required_components": [
+    "AppShell",
+    "PageHeader",
+    "Tabs",
     "Button",
-    "IconButton"
+    "IconButton",
+    "Tooltip"
   ],
   "extra_contrast_pairs": [
     [
@@ -36,6 +40,8 @@
     ]
   ],
   "group_order": [
-    "Actions"
+    "Layout",
+    "Actions",
+    "Messages and surfaces"
   ]
 }
