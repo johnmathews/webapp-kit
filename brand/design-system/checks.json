@@ -1,0 +1,41 @@
+{
+  "required_components": [
+    "Button",
+    "IconButton"
+  ],
+  "extra_contrast_pairs": [
+    [
+      "control-border",
+      "tile",
+      3.0
+    ],
+    [
+      "error-ink",
+      "error-tint",
+      4.5
+    ],
+    [
+      "attention",
+      "attention-tint",
+      4.5
+    ],
+    [
+      "good",
+      "good-tint",
+      4.5
+    ],
+    [
+      "attention",
+      "panel",
+      4.5
+    ],
+    [
+      "good",
+      "panel",
+      4.5
+    ]
+  ],
+  "group_order": [
+    "Actions"
+  ]
+}

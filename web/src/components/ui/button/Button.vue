@@ -1,0 +1,53 @@
+<script setup lang="ts">
+import type { PrimitiveProps } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
+import type { ButtonVariants } from '.'
+import { cn } from 'cn'
+import { Primitive } from 'reka-ui'
+import { buttonVariants } from '.'
+
+interface Props extends PrimitiveProps {
+  variant?: ButtonVariants['variant']
+  size?: ButtonVariants['size']
+  /** `button` unless it submits a form. A link takes no type. */
+  type?: 'button' | 'submit' | 'reset'
+  /** The action cannot be taken now. Say why beside the button. */
+  disabled?: boolean
+  /** This button's own action is running. Let the label say so: "Saving…". */
+  busy?: boolean
+  class?: HTMLAttributes['class']
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  as: 'button',
+  type: 'button',
+})
+
+/**
+ * A button that is unavailable or busy keeps its place in the Tab order, because the native
+ * `disabled` attribute would drop the focus. The press still arrives, so it stops here: before
+ * the caller's own click handler, a form or a link gets it.
+ */
+function stopWhenInert(event: MouseEvent): void {
+  if (!props.disabled && !props.busy) return
+  event.preventDefault()
+  event.stopImmediatePropagation()
+}
+</script>
+
+<template>
+  <Primitive
+    data-slot="button"
+    :data-variant="variant"
+    :data-size="size"
+    :as="as"
+    :as-child="asChild"
+    :type="as === 'button' && !asChild ? type : undefined"
+    :aria-disabled="(disabled && !busy) || undefined"
+    :aria-busy="busy || undefined"
+    :class="cn(buttonVariants({ variant, size }), props.class)"
+    @click.capture="stopWhenInert"
+  >
+    <slot />
+  </Primitive>
+</template>

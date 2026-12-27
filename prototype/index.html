@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The prototype, Home Upkeep</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="proto.css">
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; height: 100dvh; background: var(--panel); color: var(--ink); font: 400 14px/21px var(--font-sans); padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); box-sizing: border-box; }
+  #app { flex: 1; min-height: 0; }
+  form { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 8px 16px; border-top: 1px solid var(--line); }
+  form label { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; }
+  select { font: 400 16px/1 var(--font-sans); height: 40px; border-radius: 8px; border: 1px solid var(--control-border); background: var(--panel); color: var(--ink); padding: 0 8px; }
+</style>
+</head>
+<body>
+<div id="app" data-global="1"></div>
+<form>
+  <label for="way">Colour <select id="way"></select></label>
+  <label for="theme">Theme <select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+</form>
+<script src="colourways.js"></script>
+<script src="proto.js"></script>
+<script src="pages.js"></script>
+<script>
+{
+  const $ = (id) => document.getElementById(id)
+  $('way').innerHTML = COLOURWAYS.map((w) => `<option value="${w.id}">${w.name}</option>`).join('')
+  const page = location.hash.startsWith('#jobs') ? 'Jobs' : 'Overview'
+  $('theme').value = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  document.documentElement.dataset.theme = $('theme').value
+  const set = drawApp($('app'), { page })
+  document.querySelector('form').addEventListener('change', (e) => {
+    document.documentElement.dataset.theme = $('theme').value
+    set(e.target.id === 'theme' ? {} : { [e.target.id]: e.target.value })
+  })
+  addEventListener('keydown', (e) => { if (!e.target.matches('select')) $('app').keys(e) })
+}
+</script>
+</body>
+</html>
