@@ -1,4 +1,5 @@
 import { mount } from '@vue/test-utils'
+import { DropdownMenuRoot, DropdownMenuTrigger } from 'reka-ui'
 import { describe, expect, it, vi } from 'vitest'
 
 import { Button } from '@/components/ui/button'
@@ -57,6 +58,38 @@ describe('Button', () => {
     form.get('button').element.click()
     expect(onSubmit).toHaveBeenCalledOnce()
     form.unmount()
+  })
+
+  it('opens nothing from the keyboard while unavailable, and lets Tab pass', async () => {
+    const menu = mount(
+      {
+        components: { Button, DropdownMenuRoot, DropdownMenuTrigger },
+        props: { disabled: Boolean },
+        template:
+          '<DropdownMenuRoot><DropdownMenuTrigger as-child><Button :disabled="disabled">More</Button></DropdownMenuTrigger></DropdownMenuRoot>',
+      },
+      { props: { disabled: true }, attachTo: document.body },
+    )
+    const button = menu.get('button')
+    for (const key of ['Enter', ' ', 'ArrowDown']) {
+      await button.trigger('keydown', { key })
+      expect(button.attributes('aria-expanded'), key).toBe('false')
+    }
+    const tab = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true })
+    button.element.dispatchEvent(tab)
+    expect(tab.defaultPrevented).toBe(false)
+
+    await menu.setProps({ disabled: false })
+    await button.trigger('keydown', { key: 'Enter' })
+    expect(button.attributes('aria-expanded')).toBe('true')
+    menu.unmount()
+  })
+
+  it('does not open a link in a new tab while unavailable', () => {
+    const link = mount(Button, { props: { as: 'a', disabled: true }, attrs: { href: '/jobs' } })
+    const middle = new MouseEvent('auxclick', { button: 1, bubbles: true, cancelable: true })
+    link.element.dispatchEvent(middle)
+    expect(middle.defaultPrevented).toBe(true)
   })
 
   it('is not faded while busy, also when it is unavailable as well', () => {

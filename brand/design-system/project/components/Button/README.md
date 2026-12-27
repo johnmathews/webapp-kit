@@ -24,4 +24,4 @@ The button: one solid main button for each screen, an outline button for the res
 
 ## You provide
 
-The label, the action, and the icon if there is one. `type="submit"` in a form: the default is `button`. `as="a"` with an `href` for a link that looks like a button.
+The label, the action, and the icon if there is one. `type="submit"` in a form: the default is `button`. A `<button>` given with `as-child` sets its own type. `as="a"` with an `href` for a link that looks like a button.

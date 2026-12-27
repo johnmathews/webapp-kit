@@ -1,4 +1,6 @@
 {
+  // shadcn-vue's command reads the alias here, and fails without it.
+  "compilerOptions": { "paths": { "@/*": ["./src/*"] } },
   "files": [],
   "references": [
     { "path": "./tsconfig.node.json" },

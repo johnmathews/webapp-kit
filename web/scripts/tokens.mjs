@@ -1,8 +1,10 @@
 // Writes what the web app takes from brand/design-system, or checks that it is current:
 // src/styles/tokens.css, src/gallery/colourways.ts and public/fonts/. Nobody edits those by hand.
 //
-//   node scripts/tokens.mjs           write them
-//   node scripts/tokens.mjs --check   exit 1 when one differs from the design system
+//   node scripts/tokens.mjs [folder]           write them
+//   node scripts/tokens.mjs --check [folder]   exit 1 when one differs from the design system
+//
+// The folder is this web folder unless a test names another.
 //
 // tokens.css comes from scripts/design_preview.py, which needs python3.
 import { execFileSync } from 'node:child_process'
@@ -19,8 +21,9 @@ import { tmpdir } from 'node:os'
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const web = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const repo = resolve(web, '..')
+const here = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const web = resolve(process.argv.slice(2).find((word) => word !== '--check') ?? here)
+const repo = resolve(here, '..')
 const system = join(repo, 'brand', 'design-system')
 const systemFonts = join(system, 'project', 'fonts')
 
@@ -87,4 +90,8 @@ function check() {
 }
 
 if (process.argv.includes('--check')) check()
-else write(web)
+else {
+  const names = write(web).map((path) => basename(path))
+  const fonts = join(web, 'public', 'fonts')
+  for (const name of fontsIn(fonts)) if (!names.includes(name)) rmSync(join(fonts, name))
+}

@@ -11,7 +11,7 @@ A starter kit that a new web app copies once. [README.md](README.md) says what i
 | What should a component that is not built yet look like? | `prototype/` (`make prototype`) |
 | How does an app fetch one component? | `docs/fetching.md` |
 | Why was something decided? | `docs/adr/` and `journal/` |
-| What is the plan? | `docs/specs/2026-12-27-webapp-kit.md` in `johnmathews/policies`, which is private |
+| What is the plan? | John's own notes, which are private. Ask John for the next step |
 
 ## Commands
 
@@ -22,7 +22,7 @@ A starter kit that a new web app copies once. [README.md](README.md) says what i
 
 ## Rules
 
-- **This repository is public,** and John's plan and evidence are private. Take nothing from them that names a private app or a person.
+- **This repository is public,** and John's plan is private. Name no private app, repository or person here.
 - **A look that John has not seen** starts as a mockup and waits for John's pick.
 - **Every component** has a card, its states in the gallery, tests, and an entry in `registry.json`.
 - **All data is invented.** The app in the examples is Home Upkeep.
@@ -35,4 +35,4 @@ A starter kit that a new web app copies once. [README.md](README.md) says what i
 
 ## Issues
 
-- Tracker: GitHub. The build itself is tracked in `johnmathews/policies` #10
+- Tracker: GitHub

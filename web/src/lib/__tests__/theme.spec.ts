@@ -43,14 +43,17 @@ describe('the theme', () => {
     expect(localStorage.getItem('theme')).toBeNull()
   })
 
-  it('follows the system when storage is off', () => {
-    vi.stubGlobal('localStorage', {
-      getItem: () => {
-        throw new Error('storage is off')
-      },
-    })
-    startPage(true)
+  it('works for this visit when storage is off', () => {
+    const off = () => {
+      throw new Error('storage is off')
+    }
+    vi.stubGlobal('localStorage', { getItem: off, setItem: off, removeItem: off })
+    const system = startPage(true)
     expect(isDark()).toBe(true)
     expect(themeChoice()).toBe('system')
+    chooseTheme('light')
+    expect(isDark()).toBe(false)
+    system.dispatchEvent(new Event('change'))
+    expect(isDark()).toBe(false)
   })
 })

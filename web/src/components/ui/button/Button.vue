@@ -23,13 +23,17 @@ const props = withDefaults(defineProps<Props>(), {
   type: 'button',
 })
 
+// What presses a button from the keyboard, and what opens a menu that hangs from it.
+const PRESSES = ['Enter', ' ', 'ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight']
+
 /**
  * A button that is unavailable or busy keeps its place in the Tab order, because the native
  * `disabled` attribute would drop the focus. The press still arrives, so it stops here: before
- * the caller's own click handler, a form or a link gets it.
+ * the caller's own handler, a form, a link or a menu gets it.
  */
-function stopWhenInert(event: MouseEvent): void {
+function stopWhenInert(event: MouseEvent | KeyboardEvent): void {
   if (!props.disabled && !props.busy) return
+  if ('key' in event && !PRESSES.includes(event.key)) return
   event.preventDefault()
   event.stopImmediatePropagation()
 }
@@ -47,6 +51,8 @@ function stopWhenInert(event: MouseEvent): void {
     :aria-busy="busy || undefined"
     :class="cn(buttonVariants({ variant, size }), props.class)"
     @click.capture="stopWhenInert"
+    @auxclick.capture="stopWhenInert"
+    @keydown.capture="stopWhenInert"
   >
     <slot />
   </Primitive>
