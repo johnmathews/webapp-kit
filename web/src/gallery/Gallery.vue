@@ -1,15 +1,22 @@
 <script setup lang="ts">
 // Every component of the kit, in every state. Served only in development, at /gallery.html.
 // ?colour=green&theme=dark opens it in that colour and theme, without storing the theme.
+// ?show=frame shows the page frame alone, in the whole window.
 import { onMounted, ref, watchEffect } from 'vue'
 
 import ButtonStates from './ButtonStates.vue'
+import FrameExample from './FrameExample.vue'
+import FrameStates from './FrameStates.vue'
 import IconButtonStates from './IconButtonStates.vue'
+import PartStates from './PartStates.vue'
+import TabsStates from './TabsStates.vue'
+import TooltipStates from './TooltipStates.vue'
 import { COLOURWAYS } from './colourways'
 
 const query = new URLSearchParams(location.search)
 const colour = ref(query.get('colour') ?? COLOURWAYS[0]!.id)
 const dark = ref(false)
+const frame = query.get('show') === 'frame'
 
 onMounted(() => {
   const theme = query.get('theme')
@@ -28,7 +35,8 @@ function paint(): void {
 </script>
 
 <template>
-  <main class="grid gap-8 p-4 sm:p-8">
+  <FrameExample v-if="frame" />
+  <main v-else class="grid gap-8 p-4 sm:p-8">
     <header class="flex flex-wrap items-center gap-x-6 gap-y-3">
       <h1 class="type-title-1 mr-auto">Gallery</h1>
       <label class="type-label flex items-center gap-2">
@@ -45,7 +53,11 @@ function paint(): void {
         Dark
       </label>
     </header>
+    <FrameStates />
+    <TabsStates />
     <ButtonStates />
     <IconButtonStates />
+    <TooltipStates />
+    <PartStates />
   </main>
 </template>

@@ -5,7 +5,8 @@
 > The look that a new app starts with, called Quiet, and the rules for using it. For whoever designs or builds a screen. The code
 > of the components is in `web/src/components/ui/`.
 
-**Status:** the look and its colours are complete. Of the 30 components, Button and IconButton are here.
+**Status:** the look and its colours are complete. Of the 30 components, 6 are here: AppShell, PageHeader, Tabs, Button,
+IconButton and Tooltip.
 
 ## 1. Quiet
 

@@ -21,13 +21,13 @@ git diff
 
 ## 2. What comes along
 
-- **The components that it needs,** at their newest. IconButton brings Button from `main`, even when IconButton itself comes from an
+- **The components that it needs,** at their newest. IconButton brings Button and Tooltip from `main`, even when IconButton itself comes from an
   older commit.
 - **The packages that it needs,** which are installed.
 
 ## 3. What does not
 
-- **The styles and the tokens.** A change that needs a new one says so in its commit.
+- **The styles and the tokens,** in `web/src/styles/`. A change that needs a new one says so in its commit.
 - **The card** in `brand/design-system/project/components/`. Copy it by hand.
 - **The tests and the gallery's examples.**
 

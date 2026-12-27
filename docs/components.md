@@ -16,8 +16,12 @@
 4. **Write its card:** `brand/design-system/project/components/<Name>/`, with a `README.md` and a `preview.html`. Add the name to
    `brand/design-system/checks.json`.
 5. **Add every state to the gallery,** and its tests beside the component in `__tests__/`.
+   A component that fills a window goes into `web/src/gallery/FrameExample.vue`, at `/gallery.html?show=frame`.
 6. **Add it to `registry.json`,** with its files, its packages and the kit's components that it needs.
 7. Run `make check` and `make e2e`, and look at the gallery at 375px and on a wide screen, in light and dark.
+
+**A small part that only other components use** (`sidebar`, `sheet`, `input`, `separator`, `skeleton`) has no card. It has its states in
+the gallery, tests and a registry entry, and the card of the component that uses it says how it looks.
 
 ## 2. What changes in a part from shadcn-vue
 
@@ -28,6 +32,8 @@
 - **The focus ring is the global one.** Remove `outline-none` and every `focus-visible:ring-*`.
 - **Sizes are the card's,** and at least 44px each way on a phone (`max-sm:`).
 - **Name the properties that animate.** `transition-all` and `transition-colors` fade the focus ring in.
+- **Less motion is one rule in `main.css`,** for every animation and transition. A part needs no `motion-reduce:` of its own.
+- **A trigger has no `data-slot`.** With `as-child` it would overwrite the name of the control inside it.
 - **Unavailable is `aria-disabled`,** and never the browser's `disabled`, which drops the focus.
 
 ## 3. Rules for the code
@@ -35,7 +41,12 @@
 - **Import another component from `@/components/ui/`.** That path is right in the kit and in an app.
 - **Name a needed component in full in `registry.json`:** `johnmathews/webapp-kit/button`. A bare `button` fetches shadcn-vue's own.
 
-## 4. Colours and tokens
+- **A component may stand anywhere.** Tooltip brings its own provider when none is around it, and PageHeader works outside AppShell.
+
+## 4. Styles, colours and tokens
+
+- `web/src/styles/shadcn.css` names the states that shadcn-vue's classes use, such as `data-open:` and `data-active:`. `tw-animate-css`
+  gives `animate-in` and `slide-in-from-left`. Both are there so that a part which an app adds later works as it is.
 
 - `npm run tokens`, in `web/`, writes `tokens.css`, the fonts and the gallery's colours from `brand/design-system/`. Never edit those by
   hand: `make web` compares them.

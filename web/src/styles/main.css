@@ -5,6 +5,8 @@
  * tokens.css is generated from brand/design-system by `npm run tokens`. Never edit it by hand.
  */
 @import 'tailwindcss';
+@import 'tw-animate-css';
+@import './shadcn.css';
 @import './tokens.css';
 
 /* public/theme.js puts .dark on <html>. */
@@ -35,6 +37,10 @@
   --color-good: var(--good);
   --color-good-tint: var(--good-tint);
   --color-focus: var(--focus);
+  --color-scrim: var(--scrim);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
 
   /* The colourway. */
   --color-brand: var(--brand);
@@ -66,6 +72,14 @@
   --color-border: var(--line);
   --color-input: var(--control-border);
   --color-ring: var(--focus);
+  --color-sidebar: var(--panel);
+  --color-sidebar-foreground: var(--ink);
+  --color-sidebar-primary: var(--brand-fill);
+  --color-sidebar-primary-foreground: var(--on-brand);
+  --color-sidebar-accent: var(--tile);
+  --color-sidebar-accent-foreground: var(--ink);
+  --color-sidebar-border: var(--line);
+  --color-sidebar-ring: var(--focus);
 }
 
 @layer base {
@@ -78,6 +92,10 @@
   * {
     @apply border-border;
   }
+  /* A page's title stays at the top, so what gets the focus stops below it. */
+  html {
+    scroll-padding-top: 80px;
+  }
   body {
     @apply bg-background font-sans text-foreground antialiased;
     font-size: 14px;
@@ -87,5 +105,16 @@
   :focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
+  }
+}
+
+/* Whoever asks for less motion gets none, also in a part that an app adds later. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

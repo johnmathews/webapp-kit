@@ -1,0 +1,25 @@
+<!-- @dsCard group="Layout" height=230 subtitle="With the main button and a lede, and on a phone" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PageHeader</title>
+<style>
+body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 14px/21px var(--font-sans); -webkit-font-smoothing: antialiased; }
+.btn { height: 34px; padding: 0 12px; border: 0; border-radius: var(--radius-sm); background: var(--brand-fill); color: var(--on-brand); font: 600 13.5px/1 var(--font-sans); cursor: pointer; }
+.btn:hover { background: color-mix(in srgb, var(--brand-fill) 90%, black); }
+.btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.head { display: flex; align-items: center; gap: var(--space-3); min-height: 68px; padding: 0 var(--space-6); }
+h1 { margin: 0 auto 0 0; }
+.lede { margin: 4px var(--space-6) var(--space-6); color: var(--ink-secondary); }
+.phone { width: 343px; margin-left: var(--space-6); } .phone .head { min-height: 56px; padding: 0 var(--space-4); background: var(--panel); border-bottom: 1px solid var(--line); }
+.phone .btn { height: 44px; } .phone p { margin: 0 auto 0 0; font-size: 18px; line-height: 24px; font-weight: 650; }
+</style>
+</head>
+<body>
+<div class="head"><h1 class="type-title-1">Jobs</h1><button type="button" class="btn">Add a job</button></div>
+<p class="lede type-lead">What the home needs, and when each job is due.</p>
+<div class="phone"><div class="head"><p>Jobs</p><button type="button" class="btn">Add a job</button></div></div>
+</body>
+</html>

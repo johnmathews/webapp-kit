@@ -1,0 +1,24 @@
+<!-- @dsCard group="Layout" height=230 subtitle="In a row, and upright" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabs</title>
+<style>
+body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 14px/21px var(--font-sans); -webkit-font-smoothing: antialiased; }
+body { padding: var(--space-5); background: var(--panel); }
+[role="tablist"] { display: flex; gap: 0 var(--space-6); box-shadow: inset 0 -1px 0 var(--line); }
+[role="tab"] { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink-secondary); font: 600 14px/20px var(--font-sans); cursor: pointer; text-align: left; }
+[role="tab"]:hover, [aria-selected="true"] { color: var(--ink); }
+[aria-selected="true"] { box-shadow: inset 0 -3px 0 var(--brand); }
+[role="tab"]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.upright { width: fit-content; margin-top: var(--space-5); flex-direction: column; box-shadow: inset -1px 0 0 var(--line); }
+.upright [role="tab"] { padding-right: var(--space-4); } .upright [aria-selected="true"] { box-shadow: inset -3px 0 0 var(--brand); }
+</style>
+</head>
+<body>
+<div role="tablist" aria-label="Settings"><button type="button" role="tab" aria-selected="true">General</button><button type="button" role="tab" aria-selected="false">Reminders</button><button type="button" role="tab" aria-selected="false">Household</button></div>
+<div role="tablist" aria-label="Settings, upright" aria-orientation="vertical" class="upright"><button type="button" role="tab" aria-selected="true">General</button><button type="button" role="tab" aria-selected="false">Reminders</button></div>
+</body>
+</html>

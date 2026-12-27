@@ -14,6 +14,7 @@ A square button that shows one icon and carries its meaning in a label for scree
 
 ## States
 
+- **Its Tooltip** shows after 400ms under the pointer, and at once on the keyboard.
 - **Under the pointer, and while what it opens is open** (`aria-expanded="true"`): a `tile` fill, and the icon in `ink`.
 - **Focus, busy and unavailable:** as Button. A move at the end of a list is unavailable, so that the focus stays where it is.
 
@@ -21,4 +22,4 @@ A square button that shows one icon and carries its meaning in a label for scree
 
 - `label`, always: a verb, or the thing that it opens. An action on one thing names it, as in "Move Notes up", because a list of buttons that are all called "Move up" says nothing.
 - The icon, and the action.
-- A Tooltip with the same words, once the kit has that component.
+- `tooltip`, only when the Tooltip should say more than the label: "Menu (M)". Otherwise it says the label. `side` moves it, and `:tooltip="false"` leaves it out.

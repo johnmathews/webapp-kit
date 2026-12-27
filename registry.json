@@ -4,6 +4,84 @@
   "homepage": "https://github.com/johnmathews/webapp-kit",
   "items": [
     {
+      "name": "app-shell",
+      "type": "registry:ui",
+      "title": "AppShell",
+      "description": "The frame of an app: a sidebar that folds to icons, one Menu button, and the page.",
+      "registryDependencies": [
+        "johnmathews/webapp-kit/separator",
+        "johnmathews/webapp-kit/sidebar"
+      ],
+      "files": [
+        {
+          "path": "web/src/components/ui/app-shell/AppShell.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/app-shell/ShellMenu.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/app-shell/ShellSidebar.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/app-shell/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:ui",
+      "title": "PageHeader",
+      "description": "The title of a screen, its main button, a lede and controls.",
+      "files": [
+        {
+          "path": "web/src/components/ui/page-header/PageHeader.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/page-header/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "A row of names that shows one part of a page at a time, or an upright one.",
+      "dependencies": [
+        "@vueuse/core",
+        "class-variance-authority",
+        "cn",
+        "reka-ui"
+      ],
+      "files": [
+        {
+          "path": "web/src/components/ui/tabs/Tabs.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/tabs/TabsContent.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/tabs/TabsList.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/tabs/TabsTrigger.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/tabs/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -30,10 +108,12 @@
       "title": "IconButton",
       "description": "A square button with one icon and a label for screen readers.",
       "dependencies": [
-        "cn"
+        "cn",
+        "reka-ui"
       ],
       "registryDependencies": [
-        "johnmathews/webapp-kit/button"
+        "johnmathews/webapp-kit/button",
+        "johnmathews/webapp-kit/tooltip"
       ],
       "files": [
         {
@@ -42,6 +122,283 @@
         },
         {
           "path": "web/src/components/ui/icon-button/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A few words beside a control, on hover and on keyboard focus.",
+      "dependencies": [
+        "@vueuse/core",
+        "cn",
+        "reka-ui"
+      ],
+      "files": [
+        {
+          "path": "web/src/components/ui/tooltip/Tooltip.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/tooltip/TooltipContent.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/tooltip/TooltipProvider.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/tooltip/TooltipTrigger.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/tooltip/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "The parts that AppShell is made of.",
+      "dependencies": [
+        "@lucide/vue",
+        "@vueuse/core",
+        "class-variance-authority",
+        "cn",
+        "reka-ui"
+      ],
+      "registryDependencies": [
+        "johnmathews/webapp-kit/icon-button",
+        "johnmathews/webapp-kit/input",
+        "johnmathews/webapp-kit/separator",
+        "johnmathews/webapp-kit/sheet",
+        "johnmathews/webapp-kit/skeleton",
+        "johnmathews/webapp-kit/tooltip"
+      ],
+      "files": [
+        {
+          "path": "web/src/components/ui/sidebar/Sidebar.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/SidebarContent.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/SidebarFooter.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/SidebarGroup.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/SidebarGroupAction.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/SidebarGroupContent.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/SidebarGroupLabel.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/SidebarHeader.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/SidebarInput.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/SidebarInset.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/SidebarMenu.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/SidebarMenuAction.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/SidebarMenuBadge.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/SidebarMenuButton.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/SidebarMenuButtonChild.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/SidebarMenuItem.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/SidebarMenuSkeleton.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/SidebarMenuSub.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/SidebarMenuSubButton.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/SidebarMenuSubItem.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/SidebarProvider.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/SidebarRail.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/SidebarSeparator.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/SidebarTrigger.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sidebar/utils.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A panel that slides in from an edge, over a dimmed page.",
+      "dependencies": [
+        "@lucide/vue",
+        "@vueuse/core",
+        "cn",
+        "reka-ui"
+      ],
+      "registryDependencies": [
+        "johnmathews/webapp-kit/icon-button"
+      ],
+      "files": [
+        {
+          "path": "web/src/components/ui/sheet/Sheet.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sheet/SheetClose.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sheet/SheetContent.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sheet/SheetDescription.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sheet/SheetFooter.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sheet/SheetHeader.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sheet/SheetOverlay.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sheet/SheetTitle.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sheet/SheetTrigger.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/sheet/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "The field that TextField is made of.",
+      "dependencies": [
+        "@vueuse/core",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "web/src/components/ui/input/Input.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/input/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A line between two things.",
+      "dependencies": [
+        "@vueuse/core",
+        "cn",
+        "reka-ui"
+      ],
+      "files": [
+        {
+          "path": "web/src/components/ui/separator/Separator.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/separator/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "A grey shape while the content loads.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "web/src/components/ui/skeleton/Skeleton.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/skeleton/index.ts",
           "type": "registry:ui"
         }
       ]
