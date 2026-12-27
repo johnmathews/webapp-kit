@@ -1,0 +1,29 @@
+# Small updates come weekly in one pull request for each ecosystem, and a major version on its own.
+# Dependabot cannot see the Playwright image in ci.yml. A step there fails until it matches.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: weekly
+    ignore:
+      # typescript-eslint does not support TypeScript 7 yet. Remove this when it does.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+    groups:
+      web:
+        update-types: [minor, patch]
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      python:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']

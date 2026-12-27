@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+test-results
+playwright-report
+package-lock.json
+# Generated from the design system by `npm run tokens`.
+src/styles/tokens.css
+src/gallery/colourways.ts

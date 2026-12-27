@@ -1,0 +1,91 @@
+/*
+ * The app's stylesheet: Tailwind, the design system's tokens, and the names that shadcn-vue's
+ * parts use for them.
+ *
+ * tokens.css is generated from brand/design-system by `npm run tokens`. Never edit it by hand.
+ */
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* public/theme.js puts .dark on <html>. */
+@custom-variant dark (&:is(.dark *));
+
+/* Tailwind's own palette is gone: a colour comes from the tokens, or it does not exist. */
+@theme {
+  --color-*: initial;
+}
+
+/*
+ * No --font-sans or --radius-* here: tokens.css declares those names itself, and wins over
+ * Tailwind's defaults because it is not in a layer.
+ */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-tile: var(--tile);
+  --color-line: var(--line);
+  --color-control-border: var(--control-border);
+  --color-ink: var(--ink);
+  --color-on-ink: var(--on-ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-error-ink: var(--error-ink);
+  --color-error-tint: var(--error-tint);
+  --color-attention: var(--attention);
+  --color-attention-tint: var(--attention-tint);
+  --color-good: var(--good);
+  --color-good-tint: var(--good-tint);
+  --color-focus: var(--focus);
+
+  /* The colourway. */
+  --color-brand: var(--brand);
+  --color-brand-fill: var(--brand-fill);
+  --color-on-brand: var(--on-brand);
+  --color-brand-tint: var(--brand-tint);
+  --color-brand-on-tint: var(--brand-on-tint);
+  --color-brand-solid: var(--brand-solid);
+
+  /* The names in shadcn-vue's parts. `primary` is a fill: text in the app's colour is `brand`. */
+  --color-background: var(--canvas);
+  --color-foreground: var(--ink);
+  --color-card: var(--panel);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--panel);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--brand-fill);
+  --color-primary-foreground: var(--on-brand);
+  /* The main button under the pointer. Brighter would drop white text below 4.5:1 on green and
+     rose. scripts/check_colours.py reads this line and measures all six colourways. */
+  --color-primary-hover: color-mix(in srgb, var(--brand-fill) 90%, black);
+  --color-secondary: var(--tile);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--tile);
+  --color-muted-foreground: var(--ink-secondary);
+  --color-accent: var(--tile);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--error-ink);
+  --color-border: var(--line);
+  --color-input: var(--control-border);
+  --color-ring: var(--focus);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-size: 14px;
+    line-height: 21px;
+  }
+  /* One solid ring everywhere. shadcn-vue's own is half transparent, and can fall under 3:1. */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}

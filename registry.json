@@ -1,0 +1,50 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry.json",
+  "name": "webapp-kit",
+  "homepage": "https://github.com/johnmathews/webapp-kit",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Main, outline, quiet and remove, with a busy and an unavailable state.",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "reka-ui"
+      ],
+      "files": [
+        {
+          "path": "web/src/components/ui/button/Button.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/button/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "IconButton",
+      "description": "A square button with one icon and a label for screen readers.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "johnmathews/webapp-kit/button"
+      ],
+      "files": [
+        {
+          "path": "web/src/components/ui/icon-button/IconButton.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "web/src/components/ui/icon-button/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

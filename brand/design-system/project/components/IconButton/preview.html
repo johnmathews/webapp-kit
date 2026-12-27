@@ -1,0 +1,35 @@
+<!-- @dsCard group="Actions" height=130 subtitle="Quiet and outline, in every state" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IconButton</title>
+<style>
+body { margin: 0; padding: var(--space-5); background: var(--panel); color: var(--ink); font: 400 14px/21px var(--font-sans); -webkit-font-smoothing: antialiased; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.row + .row { margin-top: var(--space-4); }
+.row > span { flex: 0 0 76px; color: var(--ink-secondary); font-size: 13px; line-height: 18px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; height: 34px; padding: 0 12px; border: 1px solid transparent; border-radius: var(--radius-sm); background: none; font: 600 13.5px/1 var(--font-sans); white-space: nowrap; cursor: pointer; }
+.btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.main { background: var(--brand-fill); color: var(--on-brand); }
+.main:hover, .main.is-hover { background: color-mix(in srgb, var(--brand-fill) 90%, black); }
+.outline { border-color: var(--control-border); background: var(--panel); color: var(--ink); }
+.quiet { color: var(--brand); }
+.outline:hover, .outline.is-hover, .quiet:hover, .quiet.is-hover, .btn[aria-expanded="true"] { background: var(--tile); }
+.remove { background: var(--error-tint); color: var(--error-ink); }
+.remove:hover, .remove.is-hover { border-color: var(--error-ink); }
+.icon { width: 34px; padding: 0; color: var(--ink-secondary); }
+.icon svg { width: 20px; height: 20px; }
+.icon:hover, .icon.is-hover, .icon[aria-expanded="true"] { color: var(--ink); }
+.btn:focus-visible, .btn.is-focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+.btn[aria-disabled] { opacity: .4; cursor: not-allowed; }
+.btn[aria-busy] { cursor: progress; }
+@media (max-width: 639px) { .btn { height: 44px; } .icon { width: 44px; } }
+</style>
+</head>
+<body>
+<div class="row"><span>Quiet</span><button type="button" class="btn quiet icon" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" class="btn quiet icon is-hover" aria-label="Close, under the pointer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" class="btn quiet icon is-focus" aria-label="Close, with the focus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" class="btn quiet icon" aria-label="Filters, open" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" class="btn quiet icon" aria-label="Move Notes up" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+<div class="row"><span>Outline</span><button type="button" class="btn outline icon" aria-label="Previous week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="btn outline icon" aria-label="Next week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="btn outline icon is-hover" aria-label="Next week, under the pointer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+</body>
+</html>

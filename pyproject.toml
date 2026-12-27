@@ -1,0 +1,38 @@
+[project]
+name = "webapp-kit"
+version = "0.1.0"
+description = "The checks of webapp-kit, a starter kit for web apps"
+requires-python = ">=3.15"
+dependencies = []
+
+[dependency-groups]
+dev = ["coverage>=7.6", "mypy>=1.19", "pytest>=9", "ruff>=0.15"]
+
+# check_design_system.py and design_preview.py are copies from the design-system skill. They keep
+# that skill's format and carry their own tests (--selftest), so these tools leave them alone.
+[tool.pytest.ini_options]
+pythonpath = ["scripts"]
+testpaths = ["tests"]
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py315"
+extend-exclude = ["scripts/check_design_system.py", "scripts/design_preview.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ANN"]
+
+[tool.mypy]
+strict = true
+mypy_path = "scripts"
+files = ["scripts/check_colours.py", "tests"]
+
+[tool.coverage.run]
+source = ["scripts"]
+omit = ["scripts/check_design_system.py", "scripts/design_preview.py"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
