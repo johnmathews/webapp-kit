@@ -97,6 +97,20 @@ describe('AppShell', () => {
     expect(shell.emitted('navigate')).toBeUndefined()
   })
 
+  it('runs an action once the focus is back on Menu, so that a dialog can return it', async () => {
+    windowOf(800)
+    shell = draw()
+    const menu = shell.get<HTMLElement>('[data-slot="sidebar-trigger"]')
+    menu.element.focus()
+    await menu.trigger('click')
+    await flushPromises()
+    let focused: Element | null = null
+    onSelect.mockImplementationOnce(() => (focused = document.activeElement))
+    await press('Sign out')
+    await vi.waitFor(() => expect(onSelect).toHaveBeenCalledOnce())
+    expect(focused).toBe(menu.element)
+  })
+
   it.each(['Rooms', 'Sign out'])('closes over the page after a press on %s', async (name) => {
     windowOf(800)
     shell = draw()

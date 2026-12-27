@@ -79,6 +79,36 @@ test('Escape, M, a press on the page and a picked section each close it', async 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Rooms')
 })
 
+test('one Escape closes it, also with the pointer on the X', async ({ page }) => {
+  await open(page, TABLET)
+  await menu(page).click()
+  await expect(over(page)).toBeVisible()
+  const { x, y } = await box(page, menu(page))
+  await page.mouse.move(x + 15, y + 15)
+  await page.waitForTimeout(600)
+  await page.keyboard.press('Escape')
+  await expect(over(page)).toHaveCount(0)
+})
+
+test('on a very low window the sections and the foot scroll together', async ({ page }) => {
+  await open(page, { width: 320, height: 256 })
+  await menu(page).click()
+  await settled(page)
+  const sections = over(page).locator('[data-slot="sidebar-content"]')
+  expect(await sections.evaluate((e) => e.scrollHeight - e.clientHeight)).toBe(0)
+  const last = over(page).getByRole('button', { name: 'Sign out' })
+  await last.scrollIntoViewIfNeeded()
+  await expect(last).toBeInViewport({ ratio: 1 })
+})
+
+test('on paper the title starts where the content does', async ({ page }) => {
+  await open(page, { width: 720, height: 900 }, '#jobs')
+  await page.emulateMedia({ media: 'print' })
+  const title = await box(page, page.getByRole('heading', { level: 1 }))
+  const lede = await box(page, page.getByText('What the home needs, and when each job is due.'))
+  expect(title.x).toBe(lede.x)
+})
+
 test('the focus goes into the open sidebar, and back to Menu', async ({ page }) => {
   await open(page, PHONE)
   await menu(page).focus()
@@ -146,6 +176,18 @@ test('tabs move with the arrow keys, and wrap on a phone', async ({ page }) => {
   await upright.getByRole('tab', { name: 'General' }).click()
   await page.keyboard.press('ArrowDown')
   await expect(upright.getByRole('tab', { name: 'Reminders' })).toBeFocused()
+})
+
+test('in forced colours the open tab has a mark of its own', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Only Chromium imitates forced colours.')
+  await page.emulateMedia({ forcedColors: 'active' })
+  await page.goto('/gallery.html')
+  const lines = await page
+    .getByRole('tablist', { name: 'Settings, in a row' })
+    .getByRole('tab')
+    .evaluateAll((tabs) => tabs.map((tab) => getComputedStyle(tab).textDecorationLine))
+  expect(lines.filter((line) => line === 'underline')).toHaveLength(1)
+  expect(lines[0]).toBe('underline')
 })
 
 for (const theme of ['light', 'dark']) {

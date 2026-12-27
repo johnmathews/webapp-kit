@@ -15,8 +15,8 @@ const props = withDefaults(
   defineProps<{
     /** What the button does, for a screen reader: "Close", "Move Notes up". */
     label: string
-    /** The words of the tooltip, when they differ from the label: "Menu (M)". */
-    tooltip?: string
+    /** The words of the tooltip, when they differ from the label: "Menu (M)". `false` for none. */
+    tooltip?: string | false
     /** Where the tooltip opens, when there is room. */
     side?: TooltipContentProps['side']
     /** `outline` for a button that stands alone beside fields. */
@@ -28,7 +28,7 @@ const props = withDefaults(
 </script>
 
 <template>
-  <Tooltip>
+  <Tooltip :disabled="tooltip === false">
     <TooltipTrigger as-child>
       <Button
         data-slot="icon-button"
@@ -46,6 +46,6 @@ const props = withDefaults(
         <slot />
       </Button>
     </TooltipTrigger>
-    <TooltipContent :side="side">{{ tooltip ?? label }}</TooltipContent>
+    <TooltipContent :side="side">{{ tooltip || label }}</TooltipContent>
   </Tooltip>
 </template>

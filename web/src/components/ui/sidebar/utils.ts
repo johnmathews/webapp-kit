@@ -6,15 +6,19 @@ export const SIDEBAR_WIDTH = '232px'
 export const SIDEBAR_WIDTH_MOBILE = '288px'
 export const SIDEBAR_WIDTH_ICON = '68px'
 export const SIDEBAR_KEYBOARD_SHORTCUT = 'm'
-/** Tailwind's `lg`. From here the sidebar stands beside the page, and under it over the page. */
-export const SIDEBAR_MOBILE_BREAKPOINT = 1024
+/**
+ * Tailwind's `lg`, 1024px. From here the sidebar stands beside the page, and under it over the page.
+ * In rem as Tailwind has it, so that both follow the font size of the browser.
+ */
+export const SIDEBAR_MOBILE_BREAKPOINT = '64rem'
 
-/** Whether this device folded the sidebar to icons. When storage is off, it starts unfolded. */
-export function storedOpen(): boolean {
+/** What this device remembers: unfolded, folded to icons, or nothing. */
+export function storedOpen(): boolean | undefined {
   try {
-    return localStorage.getItem(SIDEBAR_STORAGE_KEY) !== 'folded'
+    const stored = localStorage.getItem(SIDEBAR_STORAGE_KEY)
+    return stored === null ? undefined : stored !== 'folded'
   } catch {
-    return true
+    return undefined
   }
 }
 
@@ -49,6 +53,10 @@ export const [useSidebar, provideSidebarContext] = createContext<{
   openMobile: Ref<boolean>
   setOpenMobile: (value: boolean) => void
   toggleSidebar: () => void
+  /** Closes it over the page, and runs `then` once it is gone and the focus is back. */
+  closeMobile: (then: () => void) => void
+  /** For Sidebar: it is gone, and the focus is about to go back. */
+  onMobileClosed: () => void
   /** Whether M works, which a tooltip then says. */
   shortcut: Ref<boolean>
 }>('Sidebar')

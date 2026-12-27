@@ -14,7 +14,7 @@ const props = withDefaults(defineProps<SidebarProps>(), {
   collapsible: 'offcanvas',
 })
 
-const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
+const { isMobile, state, openMobile, setOpenMobile, onMobileClosed } = useSidebar()
 
 /**
  * The panel itself takes the focus, and not its first button: a button would show its tooltip,
@@ -49,6 +49,7 @@ function focusPanel(event: Event): void {
       :style="{ '--sidebar-width': SIDEBAR_WIDTH_MOBILE }"
       v-bind="$attrs"
       @open-auto-focus="focusPanel"
+      @close-auto-focus="onMobileClosed"
     >
       <SheetTitle class="sr-only">Menu</SheetTitle>
       <SheetDescription class="sr-only">The parts of the app.</SheetDescription>

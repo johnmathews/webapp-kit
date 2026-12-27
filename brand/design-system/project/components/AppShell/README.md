@@ -20,14 +20,15 @@ The page has 24px at its sides, and 16px on a phone. The sidebar is `panel` with
 
 - **Folded:** icons only, each in the place it had, with its name in a Tooltip. The device remembers it.
 - **Over the page:** `shadow-pop`, over `scrim` at 40%. Picking a row closes it.
-- **The Menu button** opens, folds and closes, and never moves. Over the page it shows an X. Its label says what a press does: "Menu", "Close the menu", "Show icons only", "Show the words".
+- **The Menu button** opens, folds and closes, and never moves. Over the page it shows an X, with no Tooltip, so that one Escape closes the sidebar. Its label says what a press does: "Menu", "Close the menu", "Show icons only", "Show the words".
 - **M** does the same, except while somebody types, or in a dialog or a menu. **Escape** closes it over the page, and does nothing beside it.
+- **On a window under 480px high,** such as a zoomed one, the sections and the foot scroll together.
 - **Less motion** asked for: it is there at once.
 
 ## You provide
 
 - `name`, and the app's mark in the `mark` slot, 24px square.
-- `sections`, a list of groups, and `foot`. Each row has a `label` and an `icon`, with an `href` for a page or an `onSelect` for an action.
+- `sections`, a list of groups, and `foot`. Each row has a `label` and an `icon`, with an `href` for a page or an `onSelect` for an action. Over the page, an action runs once the sidebar has closed.
 - `current`: the `href` of the section on the screen.
 - `@navigate="(href, event) => …"` in an app with a router: call `event.preventDefault()`, then go there. A press that opens a new tab does not arrive here. Without a handler, each row is an ordinary link.
 - `:shortcut="false"` for a person who turned single-letter keys off. An app offers that choice in its settings (WCAG 2.1.4).

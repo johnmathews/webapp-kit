@@ -70,6 +70,24 @@ describe('Sidebar beside the page', () => {
     expect(state()).toBe('collapsed')
   })
 
+  it.each([
+    ['folded', 'true', 'collapsed'],
+    ['open', 'false', 'expanded'],
+    [null, 'false', 'collapsed'],
+    [null, 'true', 'expanded'],
+  ])('with %s remembered and default-open %s, it starts %s', (stored, start, expected) => {
+    if (stored) localStorage.setItem('sidebar', stored)
+    page = draw(`:default-open="${start}"`)
+    expect(state()).toBe(expected)
+  })
+
+  it('remembers nothing when the app holds the state itself', async () => {
+    page = draw(':open="true"')
+    await trigger().trigger('click')
+    expect(state()).toBe('expanded')
+    expect(localStorage.length).toBe(0)
+  })
+
   it('still folds when the browser stores nothing', async () => {
     const no = () => {
       throw new DOMException('no storage')
@@ -123,6 +141,8 @@ describe('Sidebar beside the page', () => {
     item.element.focus()
     await flushPromises()
     expect(tooltip()?.textContent).toContain('Jobs')
+    await press('m', item.element)
+    expect(tooltip()).toBeNull()
   })
 })
 
@@ -214,7 +234,7 @@ describe('the parts that the kit does not use itself', () => {
         template: `<SidebarProvider :open="false"><Sidebar side="right" variant="floating">
           <SidebarHeader><SidebarInput aria-label="Search" /></SidebarHeader><SidebarSeparator />
           <SidebarContent><SidebarGroup><SidebarGroupLabel>Home</SidebarGroupLabel>
-            <SidebarGroupAction as="button" aria-label="Add" /><SidebarGroupContent><SidebarMenu>
+            <SidebarGroupAction aria-label="Add" /><SidebarGroupContent><SidebarMenu>
               <SidebarMenuItem><SidebarMenuButton is-active size="lg" variant="outline">Jobs</SidebarMenuButton>
                 <SidebarMenuAction show-on-hover aria-label="More" /><SidebarMenuBadge>23</SidebarMenuBadge>
                 <SidebarMenuSub><SidebarMenuSubItem><SidebarMenuSubButton href="/late" is-active>Overdue</SidebarMenuSubButton></SidebarMenuSubItem></SidebarMenuSub>
@@ -228,6 +248,7 @@ describe('the parts that the kit does not use itself', () => {
     ) as unknown as typeof page
     expect(state()).toBe('collapsed')
     expect(page.get('[data-slot="sidebar-menu-sub-button"]').attributes('href')).toBe('/late')
+    expect(page.get('[aria-label="Add"]').element.tagName).toBe('BUTTON')
     expect(page.findAll('[data-active]')).toHaveLength(2)
     expect(page.findAll('[data-slot="skeleton"]')).toHaveLength(2)
     expect(page.find('[data-slot="separator"], [data-sidebar="separator"]').exists()).toBe(true)

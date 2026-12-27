@@ -32,6 +32,10 @@
 - A test for "M does nothing while somebody types" pressed M twice, and two wrong presses undid each other. Each press now has its own
   test. It was found by breaking the code on purpose.
 
+- An independent review found that Escape left the sidebar open after a mouse press on Menu: the X showed its tooltip, and Escape closed
+  that. The test had opened the sidebar with M. The X now has no tooltip.
+- The review also found that `default-open` won over what the device remembers, and that forced colours hid the mark of the open tab.
+
 ## 4. For later steps
 
 - **Dialog** uses `scrim`, and FilterPanel uses `sheet`.

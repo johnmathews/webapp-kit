@@ -11,13 +11,18 @@ import {
 defineProps<{ items: ShellItem[]; current?: string }>()
 const emit = defineEmits<{ navigate: [href: string, event: MouseEvent] }>()
 
-const { setOpenMobile } = useSidebar()
+const { closeMobile, isMobile, setOpenMobile } = useSidebar()
 
 function pick(item: ShellItem, event: MouseEvent): void {
-  if (item.href === undefined) item.onSelect?.()
+  if (item.href === undefined) {
+    // An action may open a dialog, which gives the focus back to where it was: Menu, and not a row
+    // that is gone by then.
+    const act = () => item.onSelect?.()
+    return isMobile.value ? closeMobile(act) : act()
+  }
   // A press that opens a new tab or window is the browser's, and this page stays as it is.
-  else if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-  else emit('navigate', item.href, event)
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+  emit('navigate', item.href, event)
   setOpenMobile(false)
 }
 </script>

@@ -43,7 +43,7 @@ describe('IconButton', () => {
   })
 
   it('says its label in a tooltip, or other words', async () => {
-    const words = async (tooltip?: string) => {
+    const words = async (tooltip?: string | false) => {
       const page = mount(IconButton, {
         props: { label: 'Menu', tooltip },
         slots: icon,
@@ -58,6 +58,7 @@ describe('IconButton', () => {
     focusFrom(true)
     expect(await words()).toContain('Menu')
     expect(await words('Menu (M)')).toContain('Menu (M)')
+    expect(await words(false)).toBeUndefined()
     vi.restoreAllMocks()
   })
 

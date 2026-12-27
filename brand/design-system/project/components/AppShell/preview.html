@@ -11,7 +11,7 @@ body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 14px/2
 .side { display: flex; flex-direction: column; box-sizing: border-box; width: 232px; height: 340px; background: var(--panel); border: 1px solid var(--line); }
 .top { display: flex; align-items: center; gap: var(--space-2); height: 68px; padding-left: 13px; }
 .menu { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--ink); cursor: pointer; }
-nav { flex: 1; display: grid; gap: var(--space-6); align-content: start; padding: var(--space-2) 13px; }
+nav { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); align-content: start; padding: var(--space-2) 13px; }
 .row { display: flex; align-items: center; gap: var(--space-3); height: 34px; padding: 0 10px; margin-bottom: 2px; border-radius: var(--radius-sm); color: var(--ink); font-weight: 500; text-decoration: none; white-space: nowrap; overflow: hidden; }
 .row svg { flex: none; color: var(--ink-secondary); }
 .row:hover, .menu:hover { background: var(--tile); }

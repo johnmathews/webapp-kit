@@ -52,6 +52,28 @@ describe('Tooltip', () => {
     page.unmount()
   })
 
+  it('goes when it is switched off while it shows, and does not come back by itself', async () => {
+    focusFrom(true)
+    const page = mount(
+      {
+        components: parts,
+        data: () => ({ off: false }),
+        template: ONE.replace('<Tooltip>', '<Tooltip :disabled="off">'),
+      },
+      { attachTo: document.body },
+    )
+    page.get('button').element.focus()
+    await flushPromises()
+    expect(shown()).not.toBeNull()
+    await page.setData({ off: true })
+    await flushPromises()
+    expect(shown()).toBeNull()
+    await page.setData({ off: false })
+    await flushPromises()
+    expect(shown()).toBeNull()
+    page.unmount()
+  })
+
   it('can be switched off', async () => {
     focusFrom(true)
     const page = draw(ONE.replace('<Tooltip>', '<Tooltip disabled>'))

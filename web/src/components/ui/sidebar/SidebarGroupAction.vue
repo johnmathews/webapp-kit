@@ -4,11 +4,16 @@ import type { HTMLAttributes } from 'vue'
 import { cn } from 'cn'
 import { Primitive } from 'reka-ui'
 
-const props = defineProps<
-  PrimitiveProps & {
-    class?: HTMLAttributes['class']
-  }
->()
+const props = withDefaults(
+  defineProps<
+    PrimitiveProps & {
+      class?: HTMLAttributes['class']
+    }
+  >(),
+  {
+    as: 'button',
+  },
+)
 </script>
 
 <template>

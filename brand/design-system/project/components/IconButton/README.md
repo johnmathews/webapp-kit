@@ -22,4 +22,4 @@ A square button that shows one icon and carries its meaning in a label for scree
 
 - `label`, always: a verb, or the thing that it opens. An action on one thing names it, as in "Move Notes up", because a list of buttons that are all called "Move up" says nothing.
 - The icon, and the action.
-- `tooltip`, only when the Tooltip should say more than the label: "Menu (M)". Otherwise it says the label. `side` moves it.
+- `tooltip`, only when the Tooltip should say more than the label: "Menu (M)". Otherwise it says the label. `side` moves it, and `:tooltip="false"` leaves it out.

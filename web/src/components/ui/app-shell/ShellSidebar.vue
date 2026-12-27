@@ -34,8 +34,14 @@ const navigate = (href: string, event: MouseEvent) => emit('navigate', href, eve
       </span>
       <span class="truncate font-bold">{{ name }}</span>
     </SidebarHeader>
-    <nav aria-label="Main" class="flex min-h-0 flex-1 flex-col">
-      <SidebarContent>
+    <!-- On a low window, such as a zoomed one, the foot would leave no room for the sections. -->
+    <nav
+      aria-label="Main"
+      class="flex min-h-0 flex-1 flex-col [@media(max-height:30rem)]:overflow-x-hidden [@media(max-height:30rem)]:overflow-y-auto"
+    >
+      <SidebarContent
+        class="[@media(max-height:30rem)]:flex-none [@media(max-height:30rem)]:overflow-visible"
+      >
         <ShellMenu
           v-for="(items, index) in sections"
           :key="index"
