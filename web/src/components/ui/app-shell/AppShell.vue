@@ -48,7 +48,7 @@ defineSlots<{
       <template v-if="$slots.mark" #mark><slot name="mark" /></template>
     </ShellSidebar>
     <SidebarInset
-      class="px-(--page-pad) pb-6 [--page-pad:24px] max-lg:[--menu-room:62px] max-sm:[--menu-room:54px] max-sm:[--page-pad:16px] print:[--menu-room:var(--page-pad)]"
+      class="px-(--page-pad) pb-6 [--page-pad:24px] max-lg:[--menu-room:3.875rem] max-sm:[--menu-room:3.375rem] max-sm:[--page-pad:16px] print:[--menu-room:var(--page-pad)]"
     >
       <slot />
     </SidebarInset>

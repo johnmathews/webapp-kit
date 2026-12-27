@@ -50,7 +50,7 @@ const navigate = (href: string, event: MouseEvent) => emit('navigate', href, eve
           @navigate="navigate"
         />
       </SidebarContent>
-      <SidebarFooter v-if="foot.length > 0">
+      <SidebarFooter v-if="foot.length > 0" class="mt-auto">
         <Separator class="mx-3.5 data-[orientation=horizontal]:w-auto" />
         <ShellMenu :items="foot" :current="current" @navigate="navigate" />
       </SidebarFooter>

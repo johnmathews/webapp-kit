@@ -53,7 +53,8 @@ function setOpen(value: boolean) {
 let afterClose: (() => void) | undefined
 
 function setOpenMobile(value: boolean) {
-  if (value) afterClose = undefined
+  // Opened again before it had closed: what waited for that runs now, and is not lost.
+  if (value) onMobileClosed()
   openMobile.value = value
 }
 

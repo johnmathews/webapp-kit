@@ -22,7 +22,10 @@ const own = ref(props.defaultOpen ?? false)
 const shown = computed(() => !props.disabled && (props.open ?? own.value))
 watch(
   () => props.disabled,
-  () => (own.value = false),
+  (disabled) => {
+    if (disabled && (props.open ?? own.value)) emits('update:open', false)
+    own.value = false
+  },
 )
 
 /** Outside a TooltipProvider, a tooltip brings its own, so that it works anywhere. */

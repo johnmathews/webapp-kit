@@ -101,6 +101,12 @@ test('on a very low window the sections and the foot scroll together', async ({ 
   await expect(last).toBeInViewport({ ratio: 1 })
 })
 
+test('on a low window with room to spare, the foot is still at the bottom', async ({ page }) => {
+  await open(page, { width: 1200, height: 470 })
+  const foot = await box(page, page.locator('[data-slot="sidebar-footer"]'))
+  expect(foot.y + foot.height).toBe(470)
+})
+
 test('on paper the title starts where the content does', async ({ page }) => {
   await open(page, { width: 720, height: 900 }, '#jobs')
   await page.emulateMedia({ media: 'print' })

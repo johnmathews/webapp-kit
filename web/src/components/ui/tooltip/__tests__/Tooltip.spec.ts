@@ -57,8 +57,8 @@ describe('Tooltip', () => {
     const page = mount(
       {
         components: parts,
-        data: () => ({ off: false }),
-        template: ONE.replace('<Tooltip>', '<Tooltip :disabled="off">'),
+        data: () => ({ off: false, open: false }),
+        template: ONE.replace('<Tooltip>', '<Tooltip v-model:open="open" :disabled="off">'),
       },
       { attachTo: document.body },
     )
@@ -68,6 +68,7 @@ describe('Tooltip', () => {
     await page.setData({ off: true })
     await flushPromises()
     expect(shown()).toBeNull()
+    expect(page.vm.open).toBe(false)
     await page.setData({ off: false })
     await flushPromises()
     expect(shown()).toBeNull()

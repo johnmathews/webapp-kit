@@ -111,6 +111,18 @@ describe('AppShell', () => {
     expect(focused).toBe(menu.element)
   })
 
+  it('still runs an action when the sidebar opens again before it has closed', async () => {
+    windowOf(800)
+    shell = draw()
+    await shell.get('[data-slot="sidebar-trigger"]').trigger('click')
+    await flushPromises()
+    row('Sign out').click()
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'm', bubbles: true }))
+    await flushPromises()
+    expect(document.querySelector('[role="dialog"]')).not.toBeNull()
+    expect(onSelect).toHaveBeenCalledOnce()
+  })
+
   it.each(['Rooms', 'Sign out'])('closes over the page after a press on %s', async (name) => {
     windowOf(800)
     shell = draw()
