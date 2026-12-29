@@ -4,7 +4,7 @@ The top of a screen: its title and its one main button, then the controls for al
 
 - **Title:** `type-title-1`, in sentence case, and the only `h1`. 18px on a phone.
 - **Main button:** one, at the right of the title. Other actions stand with what they act on.
-- **No line that says what the screen is for.** The title and the content say it. What is still worth explaining goes in an InfoHint, a small "i" that opens a tooltip.
+- **No line that says what the screen is for.** The title and the content say it. What is still worth explaining goes in an InfoHint, a small "i" that opens a tooltip. InfoHint is not built yet, and PageHeader has no place for one yet.
 - **Controls:** what works on the whole screen, such as a period switch. A table's search and filters belong to the table.
 
 ## Size
