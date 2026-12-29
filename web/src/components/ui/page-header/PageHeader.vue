@@ -6,8 +6,6 @@
 // than it needs.
 defineProps<{
   title: string
-  /** One or two sentences that say what the screen holds. */
-  lede?: string
 }>()
 
 defineSlots<{
@@ -34,7 +32,6 @@ defineSlots<{
         <slot name="actions" />
       </div>
     </div>
-    <p v-if="lede" class="type-lead mb-4 max-w-[60ch] text-ink-secondary">{{ lede }}</p>
     <div v-if="$slots.controls" class="mb-4 flex flex-wrap items-center gap-2">
       <slot name="controls" />
     </div>

@@ -6,6 +6,7 @@ A few words beside a control, while the pointer or the keyboard is on it.
 - **How far a button reaches,** when its word does not say: "Its jobs stay, without a room."
 - Never for something that a person must know: a phone has no pointer to show it with. Put that on the page.
 - Never for a control that already shows the same words.
+- Never for the explanation behind a small "i". That is InfoHint, which is not built yet and also opens with a press.
 
 ## Look
 

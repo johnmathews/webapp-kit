@@ -33,7 +33,15 @@ An app has one colour: violet, green, emerald, blue, rose or graphite. It change
 `good` is normal or finished, `attention` asks for a look, and `error-ink` is an error or a removal. Each has a pale ground with
 `-tint` in its name, and always comes with words.
 
-## 4. Charts
+## 4. Explanations
+
+- **No line that says what a page, a card or a chart is for.** A screen should be obvious without one. If it is not, change the title
+  or the layout first.
+- **What is still worth explaining goes in a tooltip,** such as how a figure is worked out. It opens from a small "i" beside the title, on
+  hover, focus and press, because a phone has no hover. That is InfoHint, which is not built yet.
+- **What a person must know before acting stays on the page.**
+
+## 5. Charts
 
 - One series is `category-1`, blue, in every app.
 - Several take `category-1` to `category-5` in that order, which keeps neighbours apart for colour-blind people. The rest becomes

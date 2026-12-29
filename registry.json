@@ -35,7 +35,7 @@
       "name": "page-header",
       "type": "registry:ui",
       "title": "PageHeader",
-      "description": "The title of a screen, its main button, a lede and controls.",
+      "description": "The title of a screen, its main button and controls.",
       "files": [
         {
           "path": "web/src/components/ui/page-header/PageHeader.vue",
