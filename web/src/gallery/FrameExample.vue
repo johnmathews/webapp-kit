@@ -99,7 +99,7 @@ const JOBS = [
     </template>
 
     <template v-else-if="title === 'Jobs'">
-      <PageHeader title="Jobs" lede="What the home needs, and when each job is due.">
+      <PageHeader title="Jobs">
         <template #actions><Button>Add a job</Button></template>
       </PageHeader>
       <ul class="rounded-md bg-card px-4 shadow-card">

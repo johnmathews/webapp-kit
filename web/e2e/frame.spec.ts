@@ -111,8 +111,8 @@ test('on paper the title starts where the content does', async ({ page }) => {
   await open(page, { width: 720, height: 900 }, '#jobs')
   await page.emulateMedia({ media: 'print' })
   const title = await box(page, page.getByRole('heading', { level: 1 }))
-  const lede = await box(page, page.getByText('What the home needs, and when each job is due.'))
-  expect(title.x).toBe(lede.x)
+  const list = await box(page, page.getByRole('main').getByRole('list'))
+  expect(title.x).toBe(list.x)
 })
 
 test('the focus goes into the open sidebar, and back to Menu', async ({ page }) => {
